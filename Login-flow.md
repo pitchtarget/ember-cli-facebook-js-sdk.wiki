@@ -17,7 +17,7 @@ export default Ember.Component.extend({
         connect(){
             this.get('fb').getLoginStatus().then(res=>{
                 if (res.status !== "connected"){
-                    this.get('fb').login('user_likes','friends_list').then(res=>{
+                    this.get('fb').login('user_likes, user_friends, manage_pages').then(res=>{
                         this.storeToken(res);
                     });
                 }
